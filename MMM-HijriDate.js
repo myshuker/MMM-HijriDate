@@ -11,6 +11,7 @@ Module.register("MMM-HijriDate", {
 		showWeekday: true,
 		showGregorian: false, // small Gregorian date underneath
 		gregorianLocale: "en-GB",
+		align: "left", // "left" | "center" | "right" (left matches most modules; center moves when the column width changes)
 		bigDay: true, // large day number, month + year next to it
 		// colours (any CSS colour, or null to keep the default white/gray)
 		colorWeekday: "#4fc3f7", // light blue
@@ -39,11 +40,14 @@ Module.register("MMM-HijriDate", {
 		const now = new Date(Date.now() + c.dayOffset * 86400000);
 		const wrapper = document.createElement("div");
 		wrapper.className = "hijri";
-		if (c.locale.startsWith("ar")) wrapper.dir = "rtl";
+		// Fixed alignment: the block no longer shifts when other modules make the column wider/narrower
+		wrapper.style.textAlign = c.align;
+		const dir = c.locale.startsWith("ar") ? "rtl" : "ltr"; // text direction only, not alignment
 
 		if (c.showWeekday) {
 			const wd = document.createElement("div");
 			wd.className = "hijri-weekday dimmed";
+			wd.dir = dir;
 			wd.textContent = this.fmt(now, { weekday: "long" }).format(now);
 			wd.style.color = (now.getDay() === 5 && c.colorFriday) || c.colorWeekday || "";
 			wrapper.appendChild(wd);
@@ -51,6 +55,7 @@ Module.register("MMM-HijriDate", {
 
 		const main = document.createElement("div");
 		main.className = "hijri-main bright";
+		main.dir = dir;
 		if (c.bigDay) {
 			const parts = this.fmt(now, { day: "numeric", month: "long", year: "numeric", era: "short" }).formatToParts(now);
 			const get = (t) => (parts.find((p) => p.type === t) || {}).value || "";

@@ -1,6 +1,6 @@
-.hijri { text-align: center; }
+.hijri { display: block; }
 .hijri-weekday { font-size: 1.1em; }
-.hijri-main { line-height: 1.1; }
+.hijri-main { line-height: 1.1; white-space: nowrap; }
 .hijri-day { font-size: 3.2em; font-weight: 300; margin: 0 10px; vertical-align: middle; }
 .hijri-rest { font-size: 1.6em; vertical-align: middle; }
 .hijri-greg { font-size: 0.9em; margin-top: 4px; }

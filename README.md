@@ -31,6 +31,7 @@ Copy this folder to `MagicMirror/modules/MMM-HijriDate`, then add to `config/con
 | `showWeekday` | `true` | Show the weekday name |
 | `showGregorian` | `false` | Small Gregorian date underneath |
 | `gregorianLocale` | `"en-GB"` | Locale of the Gregorian line |
+| `align` | `"left"` | `"left"`, `"center"` or `"right"`. Left keeps the date at the same place on every page |
 | `bigDay` | `true` | Large day number next to month and year |
 | `colorWeekday` | `"#4fc3f7"` | Weekday colour (light blue) |
 | `colorDay` | `"#ffd54f"` | Big day number (gold) |
